@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="theme-color" content="#0b0b0e" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="読み上げ" />
+<title>読み上げ</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <h1>読み上げ</h1>
+  <button id="toggleInput" class="ghost" type="button" aria-expanded="true">入力を隠す</button>
+</header>
+
+<section id="inputSection" class="input-section">
+  <textarea id="text" placeholder="ChatGPTの回答などをここに貼り付け…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+  <div class="input-meta">
+    <span id="charCount">0 字</span>
+    <div class="input-actions">
+      <button id="clearBtn" class="ghost" type="button">クリア</button>
+      <button id="loadBtn" class="primary" type="button">この文章を読み込む</button>
+    </div>
+  </div>
+</section>
+
+<section id="readerSection" class="reader-section" aria-label="読み上げプレビュー">
+  <div id="reader" class="reader" tabindex="0"></div>
+</section>
+
+<footer class="control-bar" aria-label="再生コントロール">
+  <div class="seek-row">
+    <span id="posLabel" class="pos">0 / 0</span>
+    <input id="seek" class="seek" type="range" min="0" max="0" step="1" value="0" aria-label="シーク" />
+  </div>
+  <div class="btn-row">
+    <button id="rateBtn" class="rate" type="button" aria-label="再生速度">1.0x</button>
+    <button id="prevBtn" class="nav" type="button" aria-label="前の文">◀</button>
+    <button id="playBtn" class="play" type="button" aria-label="再生">▶</button>
+    <button id="nextBtn" class="nav" type="button" aria-label="次の文">▶</button>
+    <button id="stopBtn" class="stop" type="button" aria-label="停止">■</button>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

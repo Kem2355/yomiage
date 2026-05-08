@@ -1,0 +1,251 @@
+:root {
+  --bg: #f7f7f8;
+  --bg-elev: #ffffff;
+  --fg: #15151a;
+  --muted: #6b7280;
+  --border: #e4e4e7;
+  --accent: #2563eb;
+  --accent-fg: #ffffff;
+  --active-bg: #fff3bf;
+  --active-fg: #1a1a1a;
+  --danger: #dc2626;
+  --shadow: 0 -8px 24px rgba(0,0,0,0.06);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0b0e;
+    --bg-elev: #15161b;
+    --fg: #e7e7ea;
+    --muted: #9ca3af;
+    --border: #2a2b31;
+    --accent: #3b82f6;
+    --accent-fg: #ffffff;
+    --active-bg: #3b3a1f;
+    --active-fg: #fef3c7;
+    --shadow: 0 -8px 24px rgba(0,0,0,0.4);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: var(--safe-top);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.topbar h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+button {
+  font-family: inherit;
+  font-size: 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--fg);
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+button:active { transform: scale(0.97); }
+button.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: transparent; font-weight: 600; }
+
+.input-section {
+  padding: 12px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: max-height .2s ease;
+}
+.input-section.collapsed {
+  display: none;
+}
+.input-section textarea {
+  width: 100%;
+  min-height: 22vh;
+  max-height: 38vh;
+  resize: vertical;
+  padding: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elev);
+  color: var(--fg);
+  font-family: inherit;
+}
+.input-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.input-meta #charCount {
+  color: var(--muted);
+  font-size: 13px;
+}
+.input-actions { display: flex; gap: 8px; }
+
+.reader-section {
+  flex: 1;
+  padding: 12px 16px 200px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.reader {
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--fg);
+  padding-bottom: 20px;
+  word-break: break-word;
+}
+.reader:empty::before {
+  content: "上のテキストを入力して『この文章を読み込む』を押してください。";
+  color: var(--muted);
+  font-size: 14px;
+}
+.sent {
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 2px 1px;
+  transition: background .15s ease, color .15s ease;
+}
+.sent.active {
+  background: var(--active-bg);
+  color: var(--active-fg);
+  font-weight: 600;
+}
+
+.control-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-elev);
+  border-top: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 10px 14px calc(10px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;
+}
+.seek-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pos {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 70px;
+  text-align: right;
+}
+.seek {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 36px;
+  background: transparent;
+}
+.seek::-webkit-slider-runnable-track {
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+}
+.seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: -8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+.seek::-moz-range-track {
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+}
+.seek::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: none;
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+}
+.btn-row .rate {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  min-width: 64px;
+  height: 48px;
+}
+.btn-row .nav {
+  height: 48px;
+  width: 48px;
+  font-size: 14px;
+  padding: 0;
+}
+.btn-row .nav[aria-label="前の文"] { transform: scaleX(-1); }
+.btn-row .play {
+  height: 64px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  border: none;
+  font-size: 22px;
+  font-weight: 700;
+  justify-self: center;
+  width: 64px;
+  padding: 0;
+}
+.btn-row .stop {
+  height: 48px;
+  width: 48px;
+  font-size: 14px;
+  padding: 0;
+  color: var(--danger);
+}
+
+@media (min-width: 720px) {
+  body { max-width: 720px; margin: 0 auto; }
+  .control-bar { max-width: 720px; left: 50%; transform: translateX(-50%); }
+}
